@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>碳化硅 SiC 互动科普</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="页面导航">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <span class="brand-mark" aria-hidden="true">SiC</span>
+        <span>碳化硅科普馆</span>
+      </a>
+      <nav class="nav-links" aria-label="主要章节">
+        <a href="#identity">材料身份证</a>
+        <a href="#crystal">晶体结构</a>
+        <a href="#lab">对比实验</a>
+        <a href="#device">器件剖面</a>
+        <a href="#factory">制造流程</a>
+        <a href="#future">未来挑战</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas id="heroCanvas" class="hero-canvas" aria-label="动态碳化硅晶格背景"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">第三代半导体 · 高压 · 高温 · 高效率</p>
+          <h1 id="hero-title">碳化硅：让电能跑得更快、更冷、更省</h1>
+          <p class="hero-copy">
+            碳化硅由硅和碳组成。它不像普通硅那样“温和”，而是更耐高压、更能导热、能在高温下稳定工作，
+            因此正在进入电动汽车、光伏逆变器、快充、轨道交通和数据中心电源。
+          </p>
+          <div class="hero-actions" aria-label="章节入口">
+            <a class="primary-action" href="#lab">看性能对比</a>
+            <a class="secondary-action" href="#device">看器件怎么工作</a>
+          </div>
+        </div>
+        <div class="hero-meter" aria-label="碳化硅关键特性概览">
+          <div>
+            <strong>3.26 eV</strong>
+            <span>4H-SiC 典型禁带宽度</span>
+          </div>
+          <div>
+            <strong>约 10 倍</strong>
+            <span>击穿场强相对硅</span>
+          </div>
+          <div>
+            <strong>约 3 倍</strong>
+            <span>热导率相对硅</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="identity" class="section section-warm" aria-labelledby="identity-title">
+        <div class="section-heading">
+          <p class="eyebrow">Material ID</p>
+          <h2 id="identity-title">一张“材料身份证”看懂 SiC</h2>
+          <p>
+            这些数值是科普用的典型量级，会随晶型、温度、掺杂和制造工艺改变；但它们足够解释为什么 SiC 会成为高功率电子的明星材料。
+          </p>
+        </div>
+        <div class="identity-grid">
+          <article class="feature-card reveal">
+            <svg class="mini-illustration" viewBox="0 0 140 100" role="img" aria-label="宽禁带示意图">
+              <rect x="18" y="20" width="104" height="18" rx="4" class="band band-top" />
+              <rect x="18" y="64" width="104" height="18" rx="4" class="band band-bottom" />
+              <path class="spark" d="M70 58 L60 46 L67 46 L64 34 L80 52 L71 52 Z" />
+              <line x1="70" y1="41" x2="70" y2="61" class="pulse-line" />
+            </svg>
+            <h3>宽禁带</h3>
+            <p>电子跨过“能量门槛”更难，材料漏电更少，也更适合高温和高压。</p>
+            <div class="stat-line"><span>SiC</span><b>3.26 eV</b></div>
+          </article>
+          <article class="feature-card reveal">
+            <svg class="mini-illustration" viewBox="0 0 140 100" role="img" aria-label="高击穿场强示意图">
+              <path class="field-arc" d="M18 74 C42 26, 98 26, 122 74" />
+              <path class="field-arc alt" d="M30 76 C50 44, 90 44, 110 76" />
+              <circle cx="70" cy="74" r="11" class="node-sic" />
+              <path class="bolt" d="M72 18 L55 51 H70 L62 82 L88 43 H72 Z" />
+            </svg>
+            <h3>高击穿场强</h3>
+            <p>能承受更强电场，器件可以做得更薄，导通电阻也更低。</p>
+            <div class="stat-line"><span>典型量级</span><b>2.5-3 MV/cm</b></div>
+          </article>
+          <article class="feature-card reveal">
+            <svg class="mini-illustration" viewBox="0 0 140 100" role="img" aria-label="高热导率示意图">
+              <rect x="34" y="24" width="72" height="52" rx="7" class="chip-body" />
+              <path class="heat-wave one" d="M30 84 C43 73, 54 94, 67 83 S91 73, 106 84" />
+              <path class="heat-wave two" d="M36 14 C48 26, 57 6, 70 18 S93 29, 104 14" />
+              <circle cx="70" cy="50" r="18" class="cool-core" />
+            </svg>
+            <h3>高热导率</h3>
+            <p>热量更容易散出去，电源模块可以更紧凑，散热系统压力更小。</p>
+            <div class="stat-line"><span>相对硅</span><b>约 3 倍</b></div>
+          </article>
+          <article class="feature-card reveal">
+            <svg class="mini-illustration" viewBox="0 0 140 100" role="img" aria-label="高频开关示意图">
+              <polyline class="wave" points="18,72 34,72 34,28 50,28 50,72 66,72 66,28 82,28 82,72 98,72 98,28 122,28" />
+              <circle cx="34" cy="28" r="4" class="node-carbon" />
+              <circle cx="66" cy="72" r="4" class="node-silicon" />
+              <circle cx="98" cy="28" r="4" class="node-carbon" />
+            </svg>
+            <h3>高频开关</h3>
+            <p>开关速度更快，磁性元件可以缩小，整机功率密度更容易提升。</p>
+            <div class="stat-line"><span>优势</span><b>更小更轻</b></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="crystal" class="section section-dark" aria-labelledby="crystal-title">
+        <div class="section-heading">
+          <p class="eyebrow">Crystal</p>
+          <h2 id="crystal-title">同样是 SiC，堆叠方式会变成不同“晶型”</h2>
+          <p>
+            SiC 的硅碳双层可以按不同顺序堆叠。功率器件常见的是 4H-SiC，因为它兼顾较高电子迁移率、较宽禁带和成熟工艺。
+          </p>
+        </div>
+        <div class="crystal-layout">
+          <div class="crystal-stage" aria-label="动态晶型堆叠图">
+            <svg id="polytypeSvg" viewBox="0 0 520 390" role="img" aria-label="SiC 晶体堆叠示意">
+              <defs>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <g id="bondLayer"></g>
+              <g id="atomLayer"></g>
+            </svg>
+          </div>
+          <div class="control-panel">
+            <div class="segmented" role="tablist" aria-label="选择晶型">
+              <button class="seg-button active" data-polytype="3C" role="tab" aria-selected="true">3C</button>
+              <button class="seg-button" data-polytype="4H" role="tab" aria-selected="false">4H</button>
+              <button class="seg-button" data-polytype="6H" role="tab" aria-selected="false">6H</button>
+            </div>
+            <div class="polytype-readout" aria-live="polite">
+              <h3 id="polytypeName">3C-SiC</h3>
+              <p id="polytypeDesc">立方晶型，堆叠周期较短，常用于薄膜和部分特殊器件研究。</p>
+              <dl>
+                <div>
+                  <dt>堆叠序列</dt>
+                  <dd id="polytypeStack">ABC</dd>
+                </div>
+                <div>
+                  <dt>典型禁带</dt>
+                  <dd id="polytypeBandgap">约 2.36 eV</dd>
+                </div>
+                <div>
+                  <dt>常见用途</dt>
+                  <dd id="polytypeUse">外延薄膜、MEMS、传感</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lab" class="section section-light" aria-labelledby="lab-title">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive Lab</p>
+          <h2 id="lab-title">把 Si、GaN、SiC 放到同一个实验台</h2>
+          <p>下面的动态图表使用常见资料中的典型量级，重点看相对差异。点击不同指标，会看到材料优势从哪里冒出来。</p>
+        </div>
+        <div class="lab-grid">
+          <div class="chart-panel">
+            <div class="panel-toolbar">
+              <h3>材料关键指标对比</h3>
+              <div class="metric-buttons" aria-label="选择对比指标">
+                <button class="metric-button active" data-metric="bandgap">禁带</button>
+                <button class="metric-button" data-metric="breakdown">击穿</button>
+                <button class="metric-button" data-metric="thermal">导热</button>
+                <button class="metric-button" data-metric="mobility">迁移率</button>
+              </div>
+            </div>
+            <svg id="barChart" class="chart" viewBox="0 0 720 360" role="img" aria-label="材料关键指标柱状图"></svg>
+          </div>
+          <div class="chart-panel">
+            <div class="panel-toolbar">
+              <h3>温度升高时，漏电风险如何变化</h3>
+              <label class="slider-label" for="tempSlider">
+                结温
+                <output id="tempValue" for="tempSlider">125°C</output>
+              </label>
+            </div>
+            <input id="tempSlider" class="range" type="range" min="25" max="225" value="125" step="5" />
+            <svg id="leakChart" class="chart short" viewBox="0 0 720 300" role="img" aria-label="不同材料漏电风险曲线"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-ink" aria-labelledby="sim-title">
+        <div class="section-heading">
+          <p class="eyebrow">Power Simulator</p>
+          <h2 id="sim-title">一台逆变器里，SiC 把损耗压下去</h2>
+          <p>调节功率，观察硅方案和 SiC 方案的相对损耗、散热压力和效率变化。这里是教学模型，不代表某个具体产品。</p>
+        </div>
+        <div class="simulator-grid">
+          <div class="inverter-visual" aria-label="逆变器能量流示意图">
+            <svg id="inverterSvg" viewBox="0 0 620 360" role="img" aria-label="SiC 逆变器动态能量流">
+              <defs>
+                <linearGradient id="energyGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                  <stop offset="0%" stop-color="#2dd4bf" />
+                  <stop offset="48%" stop-color="#f8d66d" />
+                  <stop offset="100%" stop-color="#ff7a59" />
+                </linearGradient>
+              </defs>
+              <rect x="24" y="118" width="128" height="116" rx="8" class="svg-box battery" />
+              <text x="88" y="169" class="svg-label">电池</text>
+              <text x="88" y="194" class="svg-small">800 V DC</text>
+              <rect x="246" y="78" width="142" height="196" rx="8" class="svg-box inverter" />
+              <text x="317" y="144" class="svg-label">SiC 模块</text>
+              <g class="switch-stack">
+                <rect x="278" y="166" width="30" height="46" rx="4" />
+                <rect x="326" y="166" width="30" height="46" rx="4" />
+                <path d="M276 231 H360" />
+              </g>
+              <rect x="468" y="118" width="128" height="116" rx="8" class="svg-box motor" />
+              <text x="532" y="169" class="svg-label">电机</text>
+              <text x="532" y="194" class="svg-small">三相 AC</text>
+              <path id="flowA" class="energy-flow" d="M154 176 C196 176, 207 176, 246 176" />
+              <path id="flowB" class="energy-flow" d="M388 176 C430 176, 431 176, 468 176" />
+              <g id="heatBursts"></g>
+            </svg>
+          </div>
+          <div class="sim-controls">
+            <label class="slider-label" for="powerSlider">
+              输出功率
+              <output id="powerValue" for="powerSlider">120 kW</output>
+            </label>
+            <input id="powerSlider" class="range range-hot" type="range" min="20" max="240" value="120" step="10" />
+            <div class="gauge-row">
+              <div class="gauge" aria-label="硅方案损耗">
+                <svg viewBox="0 0 180 120" role="img" aria-label="硅方案相对损耗仪表盘">
+                  <path class="gauge-track" d="M30 98 A60 60 0 0 1 150 98" />
+                  <path id="siGauge" class="gauge-value si" d="M30 98 A60 60 0 0 1 150 98" />
+                </svg>
+                <strong id="siLoss">3.8 kW</strong>
+                <span>硅方案损耗</span>
+              </div>
+              <div class="gauge" aria-label="SiC 方案损耗">
+                <svg viewBox="0 0 180 120" role="img" aria-label="SiC 方案相对损耗仪表盘">
+                  <path class="gauge-track" d="M30 98 A60 60 0 0 1 150 98" />
+                  <path id="sicGauge" class="gauge-value sic" d="M30 98 A60 60 0 0 1 150 98" />
+                </svg>
+                <strong id="sicLoss">1.5 kW</strong>
+                <span>SiC 方案损耗</span>
+              </div>
+            </div>
+            <div class="efficiency-stack" aria-label="效率对比">
+              <div>
+                <span>Si 效率</span>
+                <div class="eff-bar"><i id="siEff"></i></div>
+                <b id="siEffText">96.8%</b>
+              </div>
+              <div>
+                <span>SiC 效率</span>
+                <div class="eff-bar"><i id="sicEff"></i></div>
+                <b id="sicEffText">98.7%</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="device" class="section section-light" aria-labelledby="device-title">
+        <div class="section-heading">
+          <p class="eyebrow">Device Anatomy</p>
+          <h2 id="device-title">器件剖面：电流从哪里走，热从哪里跑</h2>
+          <p>SiC 肖特基二极管和 SiC MOSFET 是电力电子中最常见的主角。下面用剖面图把关键区域拆开。</p>
+        </div>
+        <div class="device-grid">
+          <div class="device-panel">
+            <div class="panel-toolbar">
+              <h3>SiC MOSFET 剖面</h3>
+              <div class="metric-buttons" aria-label="切换器件状态">
+                <button class="device-button active" data-state="off">关断耐压</button>
+                <button class="device-button" data-state="on">导通电流</button>
+                <button class="device-button" data-state="heat">散热路径</button>
+              </div>
+            </div>
+            <svg id="deviceSvg" viewBox="0 0 760 430" role="img" aria-label="SiC MOSFET 器件剖面动态示意"></svg>
+          </div>
+          <div class="device-notes">
+            <article>
+              <h3 id="deviceStateTitle">关断时：漂移层承受高电压</h3>
+              <p id="deviceStateText">SiC 击穿场强高，所以漂移层可以更薄、更高掺杂，同时仍能承受高压。这就是低导通电阻的根源之一。</p>
+            </article>
+            <div class="hotspot-list" aria-label="器件关键区域">
+              <button class="hotspot active" data-hotspot="gate">栅极氧化层</button>
+              <button class="hotspot" data-hotspot="body">P-body 区</button>
+              <button class="hotspot" data-hotspot="drift">漂移层</button>
+              <button class="hotspot" data-hotspot="substrate">衬底与背面漏极</button>
+            </div>
+            <p id="hotspotText" class="hotspot-text">栅极像阀门，控制沟道是否打开。SiC MOSFET 的栅氧可靠性是工程优化的重点。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="factory" class="section section-warm" aria-labelledby="factory-title">
+        <div class="section-heading">
+          <p class="eyebrow">Factory</p>
+          <h2 id="factory-title">从粉末到芯片：SiC 制造链条更像“耐心工程”</h2>
+          <p>SiC 熔点极高，通常不能像硅那样轻松拉晶；高质量晶体生长、切片、外延和缺陷控制，是成本与良率的关键。</p>
+        </div>
+        <div class="process-strip" aria-label="碳化硅制造流程">
+          <article class="process-step reveal">
+            <svg viewBox="0 0 120 120" role="img" aria-label="粉末纯化">
+              <circle cx="40" cy="76" r="12" class="grain a" />
+              <circle cx="66" cy="58" r="16" class="grain b" />
+              <circle cx="78" cy="84" r="10" class="grain c" />
+              <path class="filter-line" d="M22 30 H98 M32 44 H88" />
+            </svg>
+            <h3>粉末纯化</h3>
+            <p>碳粉、硅粉和掺杂源需要尽量干净。</p>
+          </article>
+          <article class="process-step reveal">
+            <svg viewBox="0 0 120 120" role="img" aria-label="物理气相输运长晶">
+              <path class="furnace" d="M26 92 V34 C26 22, 94 22, 94 34 V92 Z" />
+              <path class="vapor" d="M45 86 C38 70, 56 66, 50 50 C65 62, 54 74, 70 86" />
+              <rect x="40" y="28" width="40" height="10" rx="4" class="seed" />
+            </svg>
+            <h3>高温长晶</h3>
+            <p>在高温下让气相物质迁移到籽晶上生长。</p>
+          </article>
+          <article class="process-step reveal">
+            <svg viewBox="0 0 120 120" role="img" aria-label="切片与抛光">
+              <ellipse cx="60" cy="62" rx="40" ry="18" class="wafer" />
+              <path class="saw" d="M26 36 H94 L86 48 H34 Z" />
+              <path class="shine" d="M38 61 C50 53, 72 53, 84 61" />
+            </svg>
+            <h3>切片抛光</h3>
+            <p>硬度高，切磨慢，表面损伤要控制。</p>
+          </article>
+          <article class="process-step reveal">
+            <svg viewBox="0 0 120 120" role="img" aria-label="外延生长">
+              <ellipse cx="60" cy="76" rx="42" ry="16" class="wafer" />
+              <path class="epi-layer" d="M20 70 C42 56, 78 56, 100 70" />
+              <path class="rain a" d="M44 28 V54" />
+              <path class="rain b" d="M62 22 V54" />
+              <path class="rain c" d="M80 30 V56" />
+            </svg>
+            <h3>外延生长</h3>
+            <p>在晶圆上生长更纯、更可控的器件层。</p>
+          </article>
+          <article class="process-step reveal">
+            <svg viewBox="0 0 120 120" role="img" aria-label="芯片制造">
+              <rect x="28" y="28" width="64" height="64" rx="8" class="die" />
+              <path class="circuit" d="M44 44 H76 M44 60 H76 M44 76 H60 V52 H76" />
+              <circle cx="44" cy="44" r="3" class="pad" />
+              <circle cx="76" cy="76" r="3" class="pad" />
+            </svg>
+            <h3>器件工艺</h3>
+            <p>离子注入、栅氧、金属化、终端设计逐步完成。</p>
+          </article>
+          <article class="process-step reveal">
+            <svg viewBox="0 0 120 120" role="img" aria-label="封装测试">
+              <rect x="30" y="38" width="60" height="52" rx="7" class="package" />
+              <path class="pins" d="M22 48 H30 M22 64 H30 M22 80 H30 M90 48 H98 M90 64 H98 M90 80 H98" />
+              <path class="check" d="M47 64 L57 74 L76 50" />
+            </svg>
+            <h3>封装测试</h3>
+            <p>高温、高压、高频下的可靠性最终决定落地。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-dark" aria-labelledby="apps-title">
+        <div class="section-heading">
+          <p class="eyebrow">Applications</p>
+          <h2 id="apps-title">SiC 最擅长出现在“又热又急又高压”的地方</h2>
+          <p>点击应用场景，右侧雷达图会展示它最看重的能力。</p>
+        </div>
+        <div class="apps-grid">
+          <div class="app-list" aria-label="应用场景列表">
+            <button class="app-card active" data-app="ev">
+              <span class="app-icon" aria-hidden="true">EV</span>
+              <strong>电动汽车</strong>
+              <small>主驱逆变器、OBC、DC-DC</small>
+            </button>
+            <button class="app-card" data-app="solar">
+              <span class="app-icon" aria-hidden="true">PV</span>
+              <strong>光伏与储能</strong>
+              <small>组串逆变器、升压变换器</small>
+            </button>
+            <button class="app-card" data-app="rail">
+              <span class="app-icon" aria-hidden="true">TR</span>
+              <strong>轨道交通</strong>
+              <small>牵引变流器、辅助电源</small>
+            </button>
+            <button class="app-card" data-app="data">
+              <span class="app-icon" aria-hidden="true">DC</span>
+              <strong>数据中心</strong>
+              <small>服务器电源、UPS</small>
+            </button>
+            <button class="app-card" data-app="charge">
+              <span class="app-icon" aria-hidden="true">⚡</span>
+              <strong>快充电源</strong>
+              <small>高频、高效率、小体积</small>
+            </button>
+          </div>
+          <div class="radar-panel">
+            <svg id="appRadar" class="radar" viewBox="0 0 520 420" role="img" aria-label="应用场景能力雷达图"></svg>
+            <div class="app-summary">
+              <h3 id="appTitle">电动汽车</h3>
+              <p id="appText">SiC 能让主驱逆变器降低损耗、减小冷却压力，并支持 800V 高压平台带来的快充和轻量化。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="future" class="section section-light" aria-labelledby="future-title">
+        <div class="section-heading">
+          <p class="eyebrow">Future</p>
+          <h2 id="future-title">未来不是只拼材料，还要拼系统工程</h2>
+          <p>SiC 已经很强，但从“能用”到“便宜、可靠、规模化好用”，仍有很多工程问题需要继续解决。</p>
+        </div>
+        <div class="future-grid">
+          <div class="chart-panel">
+            <div class="panel-toolbar">
+              <h3>量产挑战雷达</h3>
+              <span class="subtle-label">数值越高，挑战越突出</span>
+            </div>
+            <svg id="challengeRadar" class="radar" viewBox="0 0 520 420" role="img" aria-label="SiC 量产挑战雷达图"></svg>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <span>晶圆</span>
+              <h3>更大直径与更少缺陷</h3>
+              <p>尺寸越大，单位芯片成本越有机会下降；但微管、位错、外延缺陷都要继续压低。</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>封装</span>
+              <h3>更低寄生参数与更强散热</h3>
+              <p>高频开关会放大寄生电感、电磁干扰和热循环问题，封装不再只是“装起来”。</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>驱动</span>
+              <h3>栅极可靠性与保护策略</h3>
+              <p>更快的开关需要更细的驱动、保护和布局设计，才能把材料优势真正释放出来。</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>系统</span>
+              <h3>让磁件、散热和控制一起变小</h3>
+              <p>SiC 的价值常常体现在整机层面：效率、体积、重量和长期能耗一起算才清楚。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>碳化硅 SiC 互动科普网页 · 典型数据用于科普说明，具体产品请以器件数据手册为准。</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
